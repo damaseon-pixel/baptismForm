@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baptism Registration Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+        
+        .form-content {
+            padding: 40px 30px;
+        }
+        
+        .instructions {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .instructions h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .instructions p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-group input[type="file"] {
+            padding: 10px;
+            border: 2px dashed #e0e0e0;
+            background: #f8f9fa;
+            cursor: pointer;
+        }
+        
+        .form-group input[type="file"]:hover {
+            border-color: #667eea;
+            background: #f0f2ff;
+        }
+        
+        .file-info {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .required {
+            color: #e74c3c;
+            margin-left: 3px;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-content {
+                padding: 30px 20px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✝ Baptism Registration Form</h1>
+            <p>Greek Orthodox Church</p>
+        </div>
+        
+        <div class="form-content">
+            <div class="success-message" id="successMessage">
+                <strong>Success!</strong> Your baptism registration has been submitted successfully. We will contact you shortly.
+            </div>
+            
+            <div class="error-message" id="errorMessage">
+                <strong>Error!</strong> <span id="errorText"></span>
+            </div>
+            
+            <div class="instructions">
+                <h3>Instructions</h3>
+                <p>Please fill out all fields accurately and upload all required documents. Ensure all information matches official documents (birth certificates, IDs, passports). All fields marked with <span class="required">*</span> are required.</p>
+            </div>
+            
+            <form id="baptismForm" action="process-form.php" method="POST" enctype="multipart/form-data">
+                
+                <!-- Section A: Person Being Baptized -->
+                <div class="section">
+                    <h2 class="section-title">A. Person Being Baptized</h2>
+                    
+                    <div class="form-group">
+                        <label>A1. The name to be given<span class="required">*</span></label>
+                        <input type="text" name="name_to_be_given" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>A2. Registered name (as shown on birth certificate or ID, passport etc. for adult)<span class="required">*</span></label>
+                        <input type="text" name="registered_name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>A3. Birth certificate number<span class="required">*</span></label>
+                        <input type="text" name="birth_cert_number" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>A4. Date of birth<span class="required">*</span></label>
+                            <input type="date" name="date_of_birth" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>A5. Date of the baptism<span class="required">*</span></label>
+                            <input type="date" name="baptism_date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>A6. Church<span class="required">*</span></label>
+                        <select name="church" required>
+                            <option value="">Select a church...</option>
+                            <option value="St. Andreas, Miramar">St. Andreas, Miramar</option>
+                            <option value="The Annunciation of Theotokos, Mount Victoria">The Annunciation of Theotokos, Mount Victoria</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>A7. Officiating Clergy<span class="required">*</span></label>
+                        <select name="officiating_clergy" required>
+                            <option value="">Select clergy...</option>
+                            <option value="Fr. Nathanael Karofylakis">Fr. Nathanael Karofylakis</option>
+                            <option value="Bishop Myron Ktistakis">Bishop Myron Ktistakis</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Section B: Father's Details -->
+                <div class="section">
+                    <h2 class="section-title">B. Father's Details</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>B1. Name<span class="required">*</span></label>
+                            <input type="text" name="father_name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>B2. Surname<span class="required">*</span></label>
+                            <input type="text" name="father_surname" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>B3. Religion<span class="required">*</span></label>
+                        <input type="text" name="father_religion" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>B4. Place of birth<span class="required">*</span></label>
+                            <input type="text" name="father_birth_place" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>B5. Place of residence<span class="required">*</span></label>
+                            <input type="text" name="father_residence" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>B6. ID type (driver's license, passport etc.)<span class="required">*</span></label>
+                            <input type="text" name="father_id_type" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>B7. ID number<span class="required">*</span></label>
+                            <input type="text" name="father_id_number" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section C: Mother's Details -->
+                <div class="section">
+                    <h2 class="section-title">C. Mother's Details</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>C1. Name<span class="required">*</span></label>
+                            <input type="text" name="mother_name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>C2. Surname<span class="required">*</span></label>
+                            <input type="text" name="mother_surname" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>C3. Religion<span class="required">*</span></label>
+                        <input type="text" name="mother_religion" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>C4. Place of birth<span class="required">*</span></label>
+                            <input type="text" name="mother_birth_place" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>C5. Place of residence<span class="required">*</span></label>
+                            <input type="text" name="mother_residence" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>C6. ID type (driver's license, passport etc.)<span class="required">*</span></label>
+                            <input type="text" name="mother_id_type" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>C7. ID number<span class="required">*</span></label>
+                            <input type="text" name="mother_id_number" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section D: Godparent's Details -->
+                <div class="section">
+                    <h2 class="section-title">D. Godparent's Details</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>D1. Name<span class="required">*</span></label>
+                            <input type="text" name="godparent_name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>D2. Surname<span class="required">*</span></label>
+                            <input type="text" name="godparent_surname" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>D3. Baptism CERT's number<span class="required">*</span></label>
+                        <input type="text" name="godparent_baptism_cert_number" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>D4. Baptism CERT issued by<span class="required">*</span></label>
+                            <input type="text" name="godparent_baptism_cert_issued_by" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>D5. Baptism CERT's date<span class="required">*</span></label>
+                            <input type="date" name="godparent_baptism_cert_date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>D6. Place of residence<span class="required">*</span></label>
+                        <input type="text" name="godparent_residence" required>
+                    </div>
+                </div>
+                
+                <!-- Section E: Contact Details -->
+                <div class="section">
+                    <h2 class="section-title">E. Contact Details</h2>
+                    
+                    <div class="form-group">
+                        <label>E1. Postal Address<span class="required">*</span></label>
+                        <input type="text" name="postal_address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>E2. City, Country<span class="required">*</span></label>
+                        <input type="text" name="city_country" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>E3. Tel/Mobile<span class="required">*</span></label>
+                            <input type="tel" name="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>E4. Email address<span class="required">*</span></label>
+                            <input type="email" name="email" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- File Uploads -->
+                <div class="section">
+                    <h2 class="section-title">Required Documents</h2>
+                    
+                    <div class="form-group">
+                        <label>1. Birth certificate (of child/adult being baptized)<span class="required">*</span></label>
+                        <input type="file" name="birth_certificate" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <div class="file-info">Accepted formats: PDF, JPG, PNG (Max 10MB)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>2. Father's ID<span class="required">*</span></label>
+                        <input type="file" name="father_id" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <div class="file-info">Accepted formats: PDF, JPG, PNG (Max 10MB)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>3. Mother's ID<span class="required">*</span></label>
+                        <input type="file" name="mother_id" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <div class="file-info">Accepted formats: PDF, JPG, PNG (Max 10MB)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>4. Godparent's baptism certificate<span class="required">*</span></label>
+                        <input type="file" name="godparent_baptism_cert" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <div class="file-info">Accepted formats: PDF, JPG, PNG (Max 10MB)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>5. Receipt of payment for the birth certificate<span class="required">*</span></label>
+                        <input type="file" name="payment_receipt" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <div class="file-info">Accepted formats: PDF, JPG, PNG (Max 10MB)</div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">Submit Registration</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        const form = document.getElementById('baptismForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMsg = document.getElementById('successMessage');
+        const errorMsg = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+        
+        form.addEventListener('submit', function(e) {
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
